@@ -145,19 +145,25 @@ export function gameScreen(ctx: AppContext, nav: Nav, config: GameConfig): () =>
         say(`Acertou! +${fb.points} ${fb.points === 1 ? 'ponto' : 'pontos'}`, 'good');
         scheduleNext(AUTO_NEXT_CORRECT_MS);
         break;
-      case 'wrong':
+      case 'wrong': {
         if (config.mode === 'click') view.flash(fb.guessed.id);
+        // Click mode names the place that was clicked; type mode denies the typed name.
+        const miss =
+          config.mode === 'click'
+            ? `Não, esse é ${fb.guessed.name}.`
+            : `Não, esse não é ${fb.guessed.name}.`;
         if (fb.revealed) {
-          say(`Não, esse é ${fb.guessed.name}. Era ${q.name}.`, 'bad');
+          say(`${miss} Era ${q.name}.`, 'bad');
           reveal();
         } else {
           say(
-            `Não, esse é ${fb.guessed.name}. ${fb.attemptsLeft === 1 ? 'Última tentativa.' : `Restam ${fb.attemptsLeft} tentativas.`}`,
+            `${miss} ${fb.attemptsLeft === 1 ? 'Última tentativa.' : `Restam ${fb.attemptsLeft} tentativas.`}`,
             'bad',
           );
           if (config.mode === 'type') input.select();
         }
         break;
+      }
       case 'unknown':
         say('Não conheço esse lugar. Tente de novo.', 'neutral');
         input.select();

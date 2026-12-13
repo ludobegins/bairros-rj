@@ -10,7 +10,7 @@ import { menuScreen } from './ui/menu.ts';
 import { resultsScreen } from './ui/results.ts';
 import { statsScreen } from './ui/stats.ts';
 
-const DEFAULT_CONFIG: GameConfig = { mode: 'type', area: 'rio', zone: 'all' };
+const DEFAULT_CONFIG: GameConfig = { mode: 'click', area: 'rio', zone: 'all' };
 
 export async function startApp(app: HTMLElement): Promise<void> {
   const loading = app.querySelector('.loading');

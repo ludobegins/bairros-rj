@@ -41,7 +41,7 @@ export const menuScreen: Screen = (ctx, nav) => {
     segmented<Mode>(
       'mode',
       'Modo',
-      (['type', 'click'] as const).map((m) => ({ value: m, label: MODE_LABELS[m] })),
+      (['click', 'type'] as const).map((m) => ({ value: m, label: MODE_LABELS[m] })),
       ctx.config.mode,
       (mode) => update({ mode }),
     ),
